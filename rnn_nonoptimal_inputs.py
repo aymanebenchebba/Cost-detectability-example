@@ -19,7 +19,7 @@ f = lambda x, u: A@x + B[:, 0]*u + G[:, 0]*np.tanh(K@x)
 ell = lambda x, u: x[0]**2 + u**2
 D = (0.0, 1.0)
 
-# ---- LMI (9) with lambda fixed, minimising k^2 (to choose L), then rounded certificate ----
+
 lam_fix = 0.64
 P = cp.Variable((2, 2), symmetric=True); Z = cp.Variable((2, 1)); s = cp.Variable()
 cons = [P >> np.eye(2)]
@@ -42,7 +42,7 @@ for _ in range(200000):
     worst = max(worst, f(x, u)@f(x, u) - x@x + cT*(x@x) - CW*ell(x, u))
 print("sampled max of W(f)-W+cT|x|^2-CW l (<=0 expected):", worst)
 
-# ---- V* = p x1^2 (scalar Riccati p^2 - 1.44 p - 1 = 0), U_eta = {theta x1, theta in [th-, th+]} ----
+
 p = 0.72 + np.sqrt(0.72**2 + 1); Fopt = 1.2*p/(1+p); eta = 0.5
 disc = p**2 - 1.44*eta*p - eta**2
 th_m = (-1.2*p - np.sqrt(disc))/(p + eta); th_p = (-1.2*p + np.sqrt(disc))/(p + eta)
@@ -63,10 +63,10 @@ print("max over 1000 runs of Y(k+1)-Y(k)+mu cT|x(k)|^2 (<=0 expected):", worstY)
 print("u(0..4) =", np.round(U0[:5], 3), " u*(0..4) =", np.round(-Fopt*X0[:5, 0], 3))
 n2 = (X0**2).sum(1); print("observed |x(k+1)|/|x(k)|, k=20..23:", np.round(np.sqrt(n2[21:25]/n2[20:24]), 3))
 
-# ---- figure (one IEEE column) ----
+
 plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "cm", "font.size": 8})
 kk = 20; Vk = p*X0[:, 0]**2; Yk = Vk + mu*n2
-dV = Vk[:-1] - Vk[1:]; dY = Yk[:-1] - Yk[1:]              # decreases (>= 0)
+dV = Vk[:-1] - Vk[1:]; dY = Yk[:-1] - Yk[1:]          
 fig, ax = plt.subplots(2, 1, figsize=(3.4, 3.3), sharex=True)
 ax[0].plot(range(kk), X0[:kk, 0], "o-", ms=2.5, lw=1, label=r"$y=x_1$")
 ax[0].plot(range(kk), X0[:kk, 1], "s-", ms=2.5, lw=1, label=r"$x_2$")
