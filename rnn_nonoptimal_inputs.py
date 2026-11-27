@@ -78,4 +78,4 @@ ax[1].semilogy(range(kk), mu*cT*n2[:kk], "k--", lw=1, label=r"$\mu c_T|x(k)|^2$"
 print("check dY >= mu cT |x|^2 on plotted steps:", np.all(dY[:kk] >= mu*cT*n2[:kk] - 1e-300))
 ax[1].set_ylim(1e-15, 1e3); ax[1].set_xlabel(r"$k$")
 ax[1].legend(fontsize=7, loc="upper right"); ax[1].grid(alpha=.3)
-fig.tight_layout(); fig.savefig("fig_nonoptimal.pdf"); fig.savefig("fig_nonoptimal.png", dpi=200)
+fig.tight_layout(); fig.savefig("fig_nonoptimal.pdf");
