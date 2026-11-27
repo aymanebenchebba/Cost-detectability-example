@@ -14,4 +14,4 @@ It computes `V*(x) = p x1^2` and the set `U_eta(x) = {theta x1 : theta in [-1.55
 
 It simulates 1000 solutions with inputs drawn at random in `U_eta(x(k))` and checks the strict decrease `Y(x(k+1)) - Y(x(k)) <= -mu c_T |x(k)|^2` of `Y = V* + mu W`, `mu = eta / C_W`. 
 
-Finally, it saves the figure `fig_nonoptimal.pdf` (and `.png`).
+Finally, it saves the figure `fig_nonoptimal.pdf`. The produced document is available in the repository as fig_nonoptimal.pdf
